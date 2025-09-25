@@ -4,7 +4,7 @@ import QAImage from "./assets/image.jpg";
 function App() {
   let name = "Kaung Htet Zaw";
   return (
-    <div>
+    <div className="app">
       <h1>Hello {name}</h1>
 
       {/* 1st way - public folder way */}
@@ -14,7 +14,7 @@ function App() {
       <img src="/image.jpg" alt="" /> */}
 
       {/* 2nd import  */}
-      <img src={QAImage} alt="" />
+      {/* <img src={QAImage} alt="" /> */}
     </div>
   );
 }
