@@ -5,6 +5,7 @@ import PostsList from "./components/PostsList";
 import Modal from "./components/Modal";
 
 function App() {
+  let [showModal, setShowModal] = useState();
   let [posts, setPosts] = useState([
     {
       id: 1,
@@ -22,7 +23,7 @@ function App() {
 
   return (
     <>
-      <Navbar />
+      <Navbar setShowModal={setShowModal} />
       <PostsList posts={posts} />
       {/* <Modal>
         <h1>Zoom class is available now.</h1>
@@ -30,15 +31,18 @@ function App() {
           Feel free to <a href="#">join</a> here
         </p>
       </Modal> */}
-      <Modal>
-        <h1>Terms and Conditions</h1>
-        <p>
-          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quasi nemo
-          saepe, vero voluptatum molestiae repudiandae recusandae ut laborum
-          magnam suscipit totam culpa aspernatur odit libero et! Laboriosam
-          facilis placeat accusantium?
-        </p>
-      </Modal>
+      {showModal && (
+        <Modal>
+          <h1>Terms and Conditions</h1>
+          <p>
+            Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quasi nemo
+            saepe, vero voluptatum molestiae repudiandae recusandae ut laborum
+            magnam suscipit totam culpa aspernatur odit libero et! Laboriosam
+            facilis placeat accusantium?
+          </p>
+          <button onClick={() => setShowModal(false)}>Close</button>
+        </Modal>
+      )}
     </>
   );
 }
