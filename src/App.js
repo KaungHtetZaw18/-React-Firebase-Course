@@ -1,20 +1,45 @@
-import React from "react";
+import "./App.css";
 import { useState } from "react";
 
-export default function App() {
-  let [count, setCount] = useState(0);
-
-  let increment = () => {
-    setCount((prevState) => prevState + 1);
-    setCount((prevState) => prevState + 1);
-    setCount((prevState) => prevState + 1);
-    setCount((prevState) => prevState + 1);
+function App() {
+  let [name, setName] = useState("Kaung Htet Zaw"); //[getter, setterFun]
+  let [posts, setPosts] = useState([
+    {
+      id: 1,
+      title: "First Post",
+    },
+    {
+      id: 2,
+      title: "Second Post",
+    },
+    {
+      id: 3,
+      title: "Third Post",
+    },
+  ]);
+  let changeName = () => {
+    setName("Aung Aung");
+    console.log(name);
+  };
+  let deletePost = (id) => {
+    setPosts((prevState) => prevState.filter((post) => post.id !== id));
   };
   return (
-    <div>
-      <h1>Counter</h1>
-      <h3>Count - {count}</h3>
-      <button onClick={increment}>increment</button>
+    <div className="app">
+      <h1>Hello {name}</h1>
+      <button onClick={changeName}>Change Name</button>
+
+      <h1>Posts</h1>
+      <ul>
+        {posts.map((post) => (
+          <li key={post.id}>
+            {post.title}{" "}
+            <button onClick={() => deletePost(post.id)}>delete</button>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
+
+export default App;
