@@ -32,7 +32,7 @@ function App() {
         </p>
       </Modal> */}
       {showModal && (
-        <Modal>
+        <Modal danger>
           <h1>Terms and Conditions</h1>
           <p>
             Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quasi nemo
