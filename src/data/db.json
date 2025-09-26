@@ -1,14 +1,9 @@
 {
   "todos": [
     {
-      "id": "1",
-      "title": "My First Todo",
-      "completed": false
-    },
-    {
       "id": "2",
       "title": "My Second Todo",
-      "completed": false
+      "completed": true
     },
     {
       "id": 0.5168156384004718,
