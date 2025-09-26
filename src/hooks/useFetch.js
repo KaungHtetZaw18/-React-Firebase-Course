@@ -1,10 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
-function useFetch(url) {
+function useFetch(url, _options) {
   let [data, setData] = useState(null);
   let [loading, setLoading] = useState(false);
   let [error, setError] = useState(null);
+  //obj,array
+  let options = useRef(_options).current;
   useEffect(() => {
+    console.log(options); // obj -> reference
     let abortController = new AbortController();
     let signal = abortController.signal;
     setLoading(true);
@@ -28,7 +31,7 @@ function useFetch(url) {
     return () => {
       abortController.abort();
     };
-  }, [url]);
+  }, [url, options]);
   return { data, loading, error };
 }
 

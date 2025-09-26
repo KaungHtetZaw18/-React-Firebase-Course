@@ -6,7 +6,7 @@ function App() {
 
   return (
     <>
-      <button onclick={() => setShow(false)}>hide trips</button>
+      <button onClick={() => setShow(false)}>hide trips</button>
       {show && <TripList />}
     </>
   );
