@@ -6,7 +6,7 @@ export default function TodoForm({ addTodo }) {
     e.preventDefault();
     // add todo
     let todo = {
-      id: Math.random(),
+      id: Math.floor(Math.random() * 10000),
       title,
       completed: false,
     };
