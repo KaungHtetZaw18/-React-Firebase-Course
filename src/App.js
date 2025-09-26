@@ -1,13 +1,21 @@
 import "./App.css";
 import TripList from "./components/TripList";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 function App() {
-  let [show, setShow] = useState(true);
+  let [data, setData] = useState("my data");
 
+  let myFunction = () => {
+    setData("update data");
+  };
+
+  useEffect(() => {
+    myFunction();
+    console.log("running");
+  }, [myFunction]);
   return (
     <>
-      <button onClick={() => setShow(false)}>hide trips</button>
-      {show && <TripList />}
+      <h1>{data}</h1>
+      <TripList />;
     </>
   );
 }
