@@ -11,10 +11,12 @@ function App() {
     {
       id: 1,
       title: "First Post",
+      status: "Upcoming",
     },
     {
       id: 2,
       title: "Second Post",
+      status: "Dropped",
     },
   ]);
 
