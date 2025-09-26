@@ -1,14 +1,3 @@
 {
-  "todos": [
-    {
-      "id": 7957,
-      "title": "hi",
-      "completed": false
-    },
-    {
-      "id": 7544,
-      "title": "hi 1",
-      "completed": true
-    }
-  ]
+  "todos": []
 }

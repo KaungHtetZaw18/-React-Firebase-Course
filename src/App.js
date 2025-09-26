@@ -79,7 +79,7 @@ function App() {
     //server
     todos.forEach((t) => {
       if (t.completed) {
-        deleteTodo(t.do);
+        deleteTodo(t.id);
       }
     });
     //client
