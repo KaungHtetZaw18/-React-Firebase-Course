@@ -6,7 +6,7 @@ import PostForm from "./components/Postform";
 import Modal from "./components/Modal";
 
 function App() {
-  let [showModal, setShowModal] = useState();
+  let [showModal, setShowModal] = useState(false);
   let [posts, setPosts] = useState([
     {
       id: 1,
@@ -16,11 +16,12 @@ function App() {
       id: 2,
       title: "Second Post",
     },
-    {
-      id: 3,
-      title: "Third Post",
-    },
   ]);
+
+  let addPost = (post) => {
+    setPosts((prevState) => [...prevState, post]);
+    setShowModal(false);
+  };
 
   return (
     <>
@@ -34,7 +35,7 @@ function App() {
       </Modal> */}
       {showModal && (
         <Modal setShowModal={setShowModal}>
-          <PostForm />
+          <PostForm addPost={addPost} />
         </Modal>
       )}
     </>

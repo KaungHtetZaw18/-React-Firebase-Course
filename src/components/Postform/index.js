@@ -1,13 +1,27 @@
-import React, { useState } from "react";
+import React from "react";
 import "./index.css";
+import { useState } from "react";
 
-export default function PostForm() {
+export default function PostForm({ addPost }) {
   let [title, setTitle] = useState("");
+
   let resetForm = () => {
     setTitle("");
+    console.log("updated successfully");
   };
+
+  let upload_post = (e) => {
+    e.preventDefault(); // prevent refreshing page
+    let post = {
+      id: Math.floor(Math.random() * 10000),
+      title: title,
+    };
+    resetForm();
+    addPost(post);
+  };
+
   return (
-    <form className="post-form">
+    <form className="post-form" onSubmit={upload_post}>
       <h1>Create Post</h1>
       <div className="form-control">
         <label htmlFor="">Title</label>
@@ -17,12 +31,8 @@ export default function PostForm() {
           value={title}
         />
       </div>
-      <p>{title}</p>
-      <button type="button" onClick={resetForm}>
-        Reset Form
-      </button>
       <div className="form-control">
-        <button>Post Now</button>
+        <button type="submit">Post Now</button>
       </div>
     </form>
   );
