@@ -60,6 +60,21 @@ function App() {
       });
     });
   };
+
+  let remainingCount = todos.filter((t) => !t.completed).length;
+  let checkAll = () => {
+    //server
+    todos.forEach((t) => {
+      t.completed = true;
+      updateTodo(t);
+    });
+    //client
+    setTodos((prevState) => {
+      return prevState.map((t) => {
+        return { ...t, completed: true };
+      });
+    });
+  };
   return (
     <div className="todo-app-container">
       <div className="todo-app">
@@ -70,7 +85,10 @@ function App() {
           deleteTodo={deleteTodo}
           updateTodo={updateTodo}
         />
-        <CheckAllAndRemaining />
+        <CheckAllAndRemaining
+          remainingCount={remainingCount}
+          checkAll={checkAll}
+        />
         <div className="other-buttons-container">
           <TodoFilters />
           <ClearCompletedBtn />
