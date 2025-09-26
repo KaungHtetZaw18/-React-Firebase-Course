@@ -75,6 +75,18 @@ function App() {
       });
     });
   };
+  let clearCompleted = () => {
+    //server
+    todos.forEach((t) => {
+      if (t.completed) {
+        deleteTodo(t.do);
+      }
+    });
+    //client
+    setTodos((prevState) => {
+      return prevState.filter((t) => !t.completed);
+    });
+  };
   return (
     <div className="todo-app-container">
       <div className="todo-app">
@@ -91,7 +103,7 @@ function App() {
         />
         <div className="other-buttons-container">
           <TodoFilters />
-          <ClearCompletedBtn />
+          <ClearCompletedBtn clearCompleted={clearCompleted} />
         </div>
       </div>
     </div>
