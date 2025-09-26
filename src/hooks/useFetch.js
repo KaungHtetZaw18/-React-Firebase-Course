@@ -5,8 +5,10 @@ function useFetch(url) {
   let [loading, setLoading] = useState(false);
   let [error, setError] = useState(null);
   useEffect(() => {
+    let abortController = new AbortController();
+    let signal = abortController.signal;
     setLoading(true);
-    fetch(url)
+    fetch(url, { signal })
       .then((res) => {
         if (!res.ok) {
           throw Error("something went wrong");
@@ -21,6 +23,11 @@ function useFetch(url) {
       .catch((e) => {
         setError(e.message);
       });
+
+    //cleanup function
+    return () => {
+      abortController.abort();
+    };
   }, [url]);
   return { data, loading, error };
 }
