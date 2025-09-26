@@ -2,6 +2,7 @@ import "./App.css";
 import { useState } from "react";
 import Navbar from "./components/Navbar";
 import PostsList from "./components/PostsList";
+import PostForm from "./components/Postform";
 import Modal from "./components/Modal";
 
 function App() {
@@ -32,15 +33,8 @@ function App() {
         </p>
       </Modal> */}
       {showModal && (
-        <Modal danger>
-          <h1>Terms and Conditions</h1>
-          <p>
-            Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quasi nemo
-            saepe, vero voluptatum molestiae repudiandae recusandae ut laborum
-            magnam suscipit totam culpa aspernatur odit libero et! Laboriosam
-            facilis placeat accusantium?
-          </p>
-          <button onClick={() => setShowModal(false)}>Close</button>
+        <Modal setShowModal={setShowModal}>
+          <PostForm />
         </Modal>
       )}
     </>
