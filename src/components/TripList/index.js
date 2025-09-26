@@ -1,14 +1,17 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 
 export default function TripList() {
   let [trips, setTrips] = useState([]);
   let [url, setUrl] = useState("http://localhost:3001/trips");
 
-  useEffect(() => {
+  let fentchTrips = useCallback(() => {
     fetch(url)
       .then((res) => res.json())
       .then((data) => setTrips(data));
   }, [url]);
+  useEffect(() => {
+    fentchTrips();
+  }, [fentchTrips]);
 
   return (
     <div>
