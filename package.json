@@ -16,7 +16,7 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
-    "dev": " json-server -w src/database/db.json --port=3001",
+    "dev": "json-server -w src/database/db.json --port=3001",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },

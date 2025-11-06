@@ -3,24 +3,30 @@ import App from "../App";
 import Home from "../pages/Home";
 import About from "../pages/About";
 import Contact from "../pages/Contact";
+import BlogDetail from "../pages/BlogDetail";
 const router = createBrowserRouter([
   {
-    path: "/", //localhost:3000/
+    path: "/", //localhost:3000
     element: <App />,
     children: [
       {
-        path: "", //localhost:3000/
+        path: "",
         element: <Home />,
       },
       {
-        path: "/about", //localhost:3000/about
+        path: "/about",
         element: <About />,
       },
       {
-        path: "/contact", //localhost:3000/contact
+        path: "/contact",
         element: <Contact />,
+      },
+      {
+        path: "/blogs/:id",
+        element: <BlogDetail />,
       },
     ],
   },
 ]);
+
 export default router;
