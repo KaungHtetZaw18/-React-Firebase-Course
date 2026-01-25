@@ -9,9 +9,10 @@ export default function Navbar() {
   let handleSearch = (e) => {
     navigate("/?search=" + search);
   };
-  let { theme } = useTheme();
+  let { theme, changeTheme } = useTheme();
   return (
     <nav
+      onClick={changeTheme}
       className={`border border-b-1 ${theme === "dark" ? "bg-blue-100" : "bg-yellow-200"}`}
     >
       <ul className="flex justify-between items-center p-3 max-w-6xl mx-auto">
