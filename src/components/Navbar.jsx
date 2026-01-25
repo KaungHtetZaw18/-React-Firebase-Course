@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import lightIcon from "../assets/light_mode.svg";
+import darkIcon from "../assets/dark_mode.svg";
 import useTheme from "../hooks/useTheme";
-
 export default function Navbar() {
   let [search, setSearch] = useState("");
   let navigate = useNavigate();
@@ -9,12 +10,10 @@ export default function Navbar() {
   let handleSearch = (e) => {
     navigate("/?search=" + search);
   };
+
   let { theme, changeTheme } = useTheme();
   return (
-    <nav
-      onClick={changeTheme}
-      className={`border border-b-1 ${theme === "dark" ? "bg-blue-100" : "bg-yellow-200"}`}
-    >
+    <nav className={`border border-b-1 `}>
       <ul className="flex justify-between items-center p-3 max-w-6xl mx-auto">
         <li className="flex items-center gap-3">
           <svg
@@ -37,7 +36,7 @@ export default function Navbar() {
             onChange={(e) => setSearch(e.target.value)}
             type="text"
             placeholder="search books..."
-            className="outline-none"
+            className="outline-none px-2 py-1 rounded-lg"
           />
           <button
             onClick={handleSearch}
@@ -99,6 +98,24 @@ export default function Navbar() {
               alt=""
               className="w-full rounded-full"
             />
+          </div>
+          <div className="cursor-pointer">
+            {theme === "dark" && (
+              <img
+                src={lightIcon}
+                alt=""
+                className="w-8"
+                onClick={() => changeTheme("light")}
+              />
+            )}
+            {theme === "light" && (
+              <img
+                src={darkIcon}
+                alt=""
+                className="w-8"
+                onClick={() => changeTheme("dark")}
+              />
+            )}
           </div>
         </li>
       </ul>
