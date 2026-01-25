@@ -2,12 +2,12 @@ import React from "react";
 import book from "../assets/book-covers-big-2019101610.jpg";
 import useFetch from "../hooks/useFetch";
 import { Link, useLocation } from "react-router-dom";
-
+import useTheme from "../hooks/useTheme";
 export default function BookList() {
   let location = useLocation();
   let params = new URLSearchParams(location.search);
   let search = params.get("search");
-
+  let { isDark } = useTheme();
   let {
     data: books,
     loading,
@@ -26,7 +26,9 @@ export default function BookList() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 my-3">
           {books.map((b) => (
             <Link to={`/books/${b.id}`} key={b.id}>
-              <div className="p-4 border border-1 min-h-[560px]">
+              <div
+                className={`p-4 border border-1 min-h-[560px] ${isDark ? "bg-dcard border-primary text-white" : ""}`}
+              >
                 <img src={book} alt="" />
                 <div className="text-center space-y-2 mt-3">
                   <h1>{b.title}</h1>

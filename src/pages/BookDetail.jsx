@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import useFetch from "../hooks/useFetch";
 import { useNavigate, useParams } from "react-router-dom";
 import bookImg from "../assets/book-covers-big-2019101610.jpg";
+import useTheme from "../hooks/useTheme";
 export default function BookDetail() {
   let { id } = useParams();
   let url = `http://localhost:3000/books/${id}`;
@@ -14,12 +15,15 @@ export default function BookDetail() {
       }, 2000);
     }
   }, [error, navigate]);
+  let { isDark } = useTheme();
   return (
     <>
       {error && <div>{error}</div>}
       {loading && <div>Loading...</div>}
       {book && (
-        <div className="grid grid-cols-2">
+        <div
+          className={`grid grid-cols-2 h-screen ${isDark ? "text-white" : ""}`}
+        >
           <div>
             <img src={bookImg} alt="" className="w-[80%]" />
           </div>

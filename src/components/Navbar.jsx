@@ -11,9 +11,11 @@ export default function Navbar() {
     navigate("/?search=" + search);
   };
 
-  let { theme, changeTheme } = useTheme();
+  let { theme, isDark, changeTheme } = useTheme();
   return (
-    <nav className={`border border-b-1 `}>
+    <nav
+      className={`border border-b-1 ${isDark ? "bg-dbg border-primary" : "bg-white"}`}
+    >
       <ul className="flex justify-between items-center p-3 max-w-6xl mx-auto">
         <li className="flex items-center gap-3">
           <svg
@@ -100,7 +102,7 @@ export default function Navbar() {
             />
           </div>
           <div className="cursor-pointer">
-            {theme === "dark" && (
+            {isDark && (
               <img
                 src={lightIcon}
                 alt=""
@@ -108,7 +110,7 @@ export default function Navbar() {
                 onClick={() => changeTheme("light")}
               />
             )}
-            {theme === "light" && (
+            {!isDark && (
               <img
                 src={darkIcon}
                 alt=""
