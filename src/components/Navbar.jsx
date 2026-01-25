@@ -91,7 +91,7 @@ export default function Navbar() {
           {/* profile image */}
           <div className="w-11">
             <img
-              src="https://d27v83ov1up738.cloudfront.net/user-profiles/zhW65iWspiv5FRKjp465yKLiQt9kPUhd2L8UDfV0.jpg"
+              src="https://img.freepik.com/free-vector/mans-face-flat-style_90220-2877.jpg?semt=ais_hybrid&w=740&q=80"
               alt=""
               className="w-full rounded-full"
             />

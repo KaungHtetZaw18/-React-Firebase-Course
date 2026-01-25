@@ -33,21 +33,27 @@ export default function BookList() {
                   <p>{b.description}</p>
                   {/* genres */}
                   <div className="flex flex-wrap">
-                    {b.categories.map((c) => (
-                      <span
-                        key={c}
-                        className="mx-1 my-1 text-white rounded-full px-2 py-1 text-sm bg-blue-500"
-                      >
-                        {" "}
-                        {c}
-                      </span>
-                    ))}
+                    {b.categories &&
+                      b.categories.map((c) => (
+                        <span
+                          key={c}
+                          className="mx-1 my-1 text-white rounded-full px-2 py-1 text-sm bg-blue-500"
+                        >
+                          {" "}
+                          {c}
+                        </span>
+                      ))}
                   </div>
                 </div>
               </div>
             </Link>
           ))}
         </div>
+      )}
+      {books && !books.length && (
+        <p className="text-center text-xl text-gray-500">
+          No Search Results Found
+        </p>
       )}
     </div>
   );

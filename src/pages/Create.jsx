@@ -1,20 +1,27 @@
 import React, { useEffect, useState } from "react";
 import useFetch from "../hooks/useFetch";
 import { useNavigate } from "react-router-dom";
+
 export default function Create() {
   let [title, setTitle] = useState("");
   let [description, setDescription] = useState("");
   let [newCategory, setNewCategory] = useState("");
   let [categories, setCategories] = useState([]);
-  let { setPostData, data: books } = useFetch(
+
+  let { setPostData, data: book } = useFetch(
     "http://localhost:3000/books",
     "POST",
   );
   let navigate = useNavigate();
   let addCategory = (e) => {
+    if (newCategory && categories.includes(newCategory)) {
+      setNewCategory("");
+      return;
+    }
     setCategories((prev) => [newCategory, ...prev]);
     setNewCategory("");
   };
+
   let addBook = (e) => {
     e.preventDefault();
     let data = {
@@ -26,10 +33,11 @@ export default function Create() {
   };
 
   useEffect(() => {
-    if (books) {
+    if (book) {
       navigate("/");
     }
-  }, [books]);
+  }, [book]);
+
   return (
     <form className="w-full max-w-lg mx-auto mt-5" onSubmit={addBook}>
       <div className="flex flex-wrap -mx-3 mb-6">
@@ -63,7 +71,7 @@ export default function Create() {
             onChange={(e) => setDescription(e.target.value)}
             className="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white focus:border-gray-500"
             id="grid-password"
-            type="text"
+            type="password"
             placeholder="Book Description"
           />
           <p className="text-gray-600 text-xs italic">
@@ -86,12 +94,12 @@ export default function Create() {
               className="appearance-none block w-full bg-gray-200 text-gray-700 border border-gray-200 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white focus:border-gray-500"
               id="grid-password"
               type="text"
-              placeholder="Book Categories"
+              placeholder="Book Category"
             />
             <button
               type="button"
-              className="bg-primary p-1 rounded-lg mb-3"
               onClick={addCategory}
+              className="bg-primary p-1 rounded-lg mb-3"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -114,9 +122,9 @@ export default function Create() {
           {categories.map((c) => (
             <span
               key={c}
-              className="mx-1 my-1 text-white rounded-full px-2 py-2 text-sm bg-primary
-              "
+              className="mx-1 my-1 text-white rounded-full px-2 py-1 text-sm bg-primary"
             >
+              {" "}
               {c}
             </span>
           ))}
