@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "../../components/Navbar";
 import { SwitchTransition, CSSTransition } from "react-transition-group";
@@ -8,6 +8,14 @@ export default function Layout() {
   const location = useLocation();
   const nodeRef = React.useRef(null);
   let { isDark } = useTheme();
+  useEffect(() => {
+    let body = document.body;
+    if (isDark) {
+      body.classList.add("bg-dbg");
+    } else {
+      body.classList.remove("bg-dbg");
+    }
+  }, [isDark]);
   return (
     <div className={isDark ? "bg-dbg" : "bg-white"}>
       <Navbar />
