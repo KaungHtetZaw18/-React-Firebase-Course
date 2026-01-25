@@ -6,7 +6,6 @@ import "./styles.css";
 export default function Layout() {
   const location = useLocation();
   const nodeRef = React.useRef(null);
-  console.log(location.pathname);
 
   return (
     <div>
