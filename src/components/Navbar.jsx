@@ -1,7 +1,14 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function Navbar() {
+  let [search, setSearch] = useState("");
+  let navigate = useNavigate();
+
+  let handleSearch = (e) => {
+    navigate("/?search=" + search);
+  };
+
   return (
     <nav className="border border-b-1">
       <ul className="flex justify-between items-center p-3 max-w-6xl mx-auto">
@@ -22,10 +29,18 @@ export default function Navbar() {
           </svg>
 
           <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
             type="text"
             placeholder="search books..."
             className="outline-none"
           />
+          <button
+            onClick={handleSearch}
+            className="text-white bg-primary px-3 py-1 rounded-2xl flex items-center gap-1"
+          >
+            <span className="hidden md:block">Search</span>
+          </button>
         </li>
         <Link
           to="/"
@@ -76,7 +91,7 @@ export default function Navbar() {
           {/* profile image */}
           <div className="w-11">
             <img
-              src="https://img.freepik.com/free-vector/mans-face-flat-style_90220-2877.jpg?semt=ais_hybrid&w=740&q=80"
+              src="https://d27v83ov1up738.cloudfront.net/user-profiles/zhW65iWspiv5FRKjp465yKLiQt9kPUhd2L8UDfV0.jpg"
               alt=""
               className="w-full rounded-full"
             />

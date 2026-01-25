@@ -1,20 +1,31 @@
 import React from "react";
 import book from "../assets/book-covers-big-2019101610.jpg";
 import useFetch from "../hooks/useFetch";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+
 export default function BookList() {
-  let url = "http://localhost:3000/books";
-  let { data: books, loading, error } = useFetch(url);
+  let location = useLocation();
+  let params = new URLSearchParams(location.search);
+  let search = params.get("search");
+
+  let {
+    data: books,
+    loading,
+    error,
+  } = useFetch(`http://localhost:3000/books${search ? `?q=${search}` : ""}`);
+
   if (error) {
     return <p>{error}</p>;
   }
+
   return (
     <div>
       {loading && <p>loading ... </p>}
+      {/* book list */}
       {!!books && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 my-3">
           {books.map((b) => (
-            <Link to={`./books/${b.id}`} key={b.id}>
+            <Link to={`/books/${b.id}`} key={b.id}>
               <div className="p-4 border border-1">
                 <img src={book} alt="" />
                 <div className="text-center space-y-2 mt-3">
@@ -25,8 +36,9 @@ export default function BookList() {
                     {b.categories.map((c) => (
                       <span
                         key={c}
-                        className="mx-1 my-1 text-white rounded-full px-2 py-2 text-sm bg-blue-500"
+                        className="mx-1 my-1 text-white rounded-full px-2 py-1 text-sm bg-blue-500"
                       >
+                        {" "}
                         {c}
                       </span>
                     ))}
