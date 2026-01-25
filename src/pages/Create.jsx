@@ -1,17 +1,37 @@
-import React, { useState } from "react";
-
+import React, { useEffect, useState } from "react";
+import useFetch from "../hooks/useFetch";
+import { useNavigate } from "react-router-dom";
 export default function Create() {
   let [title, setTitle] = useState("");
   let [description, setDescription] = useState("");
   let [newCategory, setNewCategory] = useState("");
   let [categories, setCategories] = useState([]);
-
+  let { setPostData, data: books } = useFetch(
+    "http://localhost:3000/books",
+    "POST",
+  );
+  let navigate = useNavigate();
   let addCategory = (e) => {
     setCategories((prev) => [newCategory, ...prev]);
     setNewCategory("");
   };
+  let addBook = (e) => {
+    e.preventDefault();
+    let data = {
+      title,
+      description,
+      categories,
+    };
+    setPostData(data);
+  };
+
+  useEffect(() => {
+    if (books) {
+      navigate("/");
+    }
+  }, [books]);
   return (
-    <form className="w-full max-w-lg mx-auto mt-5">
+    <form className="w-full max-w-lg mx-auto mt-5" onSubmit={addBook}>
       <div className="flex flex-wrap -mx-3 mb-6">
         <div className="w-full px-3">
           <label
